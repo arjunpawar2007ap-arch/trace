@@ -4,6 +4,8 @@
 
 **Trace** is a browser-based 'Krillion' style trivia game where the rarer your answer, the deeper you sink.
 
+![Landing](assets/1.png)
+
 You get **5 prompts** and **25 seconds** each. Instead of just rewarding "correct" answers, Trace scores how obscure your answer is using live Wikipedia data—pulling you down from the sunlit surface all the way toward the Hadal trench.
 
 ---
@@ -11,10 +13,18 @@ You get **5 prompts** and **25 seconds** each. Instead of just rewarding "correc
 ## How It Works
 
 1. You're given a prompt (e.g., *Name a river*, *Name a programming language*, *Name a board game*).
+
+![question frame](assets/2.png)
+
 2. Type a single answer before the 25-second timer runs out.
    * **Live Autocorrect:** As you type, Trace suggests matching Wikipedia entries right above the input box. Press `Tab` (or click the pill) to fill it in.
    * **Inline Miss Warnings:** If an answer doesn't land anything, the game doesn't kick you to the next prompt—it flashes a warning so you can adjust and try again before time runs out.
+
+![suggesstions & flash warnings](assets/3.png)
+
 3. Each valid answer drops you deeper based on its rarity tier:
+
+![ans check](assets/4.png)
 
 | Tier | Points | Description |
 | :--- | :--- | :--- |
@@ -43,6 +53,8 @@ $$
 $$
 \text{points} = \text{round}\big(100 \cdot (1 - \text{fame})^{0.9}\big)
 $$
+
+![final result](assets/5.png)
 
 ---
 
