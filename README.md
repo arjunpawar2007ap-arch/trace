@@ -1,6 +1,7 @@
 # Trace
 
-> **Status:** Early version - playable, but still a work in progress with more development and polish planned.
+> **Play live:** **[https://arjunpawar2007ap-arch.github.io/trace/](https://arjunpawar2007ap-arch.github.io/trace/)**
+> **Status:** Early version — playable, with a new daily dive dropping automatically every day at **12:00 AM IST**.
 
 **Trace** is a browser-based 'Krillion' style trivia game where the rarer your answer, the deeper you sink.
 
@@ -39,6 +40,16 @@ Reach near **700 points** to hit the bottom of the Hadal trench and find the sun
 
 ---
 
+## Daily Dives (Automated)
+
+Every day at **12:00 AM IST (18:30 UTC)**, a scheduled GitHub Actions workflow (`.github/workflows/daily-dive.yml`) pulls the day's 7-prompt dive from an encrypted repository secret (`DAILY_DIVES_JSON`) and publishes it to `today.json`.
+
+- All players get the exact same 7 prompts each day.
+- Upcoming dives stay completely hidden from the public repo and git history.
+- `app.js` loads `today.json` dynamically on page load (with a built-in fallback set if opened offline).
+
+---
+
 ## The Scoring Engine
 
 Trace doesn't use a static answer bank. Every guess is validated and scored live in the browser using:
@@ -54,7 +65,7 @@ $$
 \text{points} = \text{round}\big(100 \cdot (1 - \text{fame})^{0.9}\big)
 $$
 
-Depth scales dynamically with `PROMPTS.length`, so `MAX_SCORE` and `METERS_PER_PT` automatically adjust whether you play 5, 7, or more prompts.
+List articles (`List of ...`) are filtered out during both autocorrect and scoring so guesses land on the main topic page.
 
 ![final result](assets/5.png)
 
@@ -64,18 +75,10 @@ Depth scales dynamically with `PROMPTS.length`, so `MAX_SCORE` and `METERS_PER_P
 
 Full transparency: the UI, styling, canvas effects, and boilerplate code were **vibe coded** with AI assistance.
 
-However, the **game engine logic, rarity math, scoring calibration, validation rules, and edge-case debugging** (like tuning the `log10` curve so niche answers don't collapse into *Surface*, syncing autocorrect with the scoring filter, tightening regex exclusions, and fixing duplicate-hint search bugs) were **thought through, tested, and experimented by me**.
+However, the **game engine logic, rarity math, scoring calibration, validation rules, and edge-case debugging** (like tuning the `log10` curve so niche answers don't collapse into *Surface*, syncing autocorrect with the scoring filter, tightening regex exclusions, filtering out `List of...` pages, and fixing duplicate-hint search bugs) were **thought through, tested, and experimented by me**.
 
 ---
 
 ## Early Version Notice
 
 This is currently an **early prototype**. Expect rough edges, evolving scoring calibration, and further development across prompts, validation accuracy, UI/UX, and visual polish as I continue building it out.
-
----
-
-## Running Locally
-
-No build step or dependencies required-just static HTML, CSS, JavaScript, and image assets (`index.html`, `styles.css`, `app.js`, and `assets/`).
-
-Clone the repository and open `index.html` in a browser (or serve it locally with `python3 -m http.server 8000`).
