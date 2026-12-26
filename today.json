@@ -1,0 +1,41 @@
+{
+  "num": 1,
+  "date": "2026-12-26",
+  "prompts": [
+    {
+      "q": "Name a makeup or haircare brand",
+      "hint": "cosmetics brand",
+      "re": "\\b(cosmetic|makeup|skincare|haircare|beauty)\\b.*\\b(brand|company|retailer|line)\\b|\\b(cosmetics|beauty)\\s+company\\b"
+    },
+    {
+      "q": "Name something that has an electric version and a non-electric version",
+      "hint": "",
+      "re": "."
+    },
+    {
+      "q": "Name an artist or music group from outside the US",
+      "hint": "band",
+      "re": "\\b(band|music\\s+group|musical\\s+group|duo|trio|singer|musician|rapper|songwriter|artist)\\b"
+    },
+    {
+      "q": "Name a wild animal that lives in cities",
+      "hint": "animal",
+      "re": "\\b(species\\s+of|bird|mammal|rodent|reptile|insect|animal|parakeet|parrot|macaque|raccoon|pigeon|fox)\\b"
+    },
+    {
+      "q": "Name something that's legal in some countries and illegal in others",
+      "hint": "",
+      "re": "."
+    },
+    {
+      "q": "Name a video game franchise with at least three games",
+      "hint": "video game franchise",
+      "re": "\\b(video\\s+game|media)\\s+(franchise|series)\\b"
+    },
+    {
+      "q": "Name a food that's smaller than a grape (one whole piece)",
+      "hint": "food",
+      "re": "\\b(food|fruit|berry|seed|grain|nut|bean|legume|plant|watermeal|wolfia|wolffia|edible)\\b"
+    }
+  ]
+}
