@@ -330,13 +330,14 @@ const JELLY  = `<img class="art jel" src="assets/jelly.png"   alt="">`;
 
 const words=q=>q.split(" ").map((w,i)=>`<span class="w" style="--i:${i}">${esc(w)}</span>`).join(" ");
 const chars=q=>[...q].map(c=>c==" "?" ":`<span class="c" style="--r:${Math.floor(Math.random()*1400)}">${esc(c)}</span>`).join("");
-function scene(k,q){
-  const mk=canMask?"mask":"ink";
-  if(k==0)return OCT+Array.from({length:7},(_,j)=>`<i class="blob" style="left:${12+j*12}%;top:${22+(j*37)%45}%;width:${120+(j*23)%80}px;height:${120+(j*23)%80}px;animation-delay:${j*.09}s"></i>`).join("")+`<div class="q ink">${esc(q)}</div>`;
-  if(k==1)return DIVER+`<div class="bub">${Array.from({length:9},(_,j)=>`<i class="b" style="--x:${(j%3-1)*14}px;width:${6+(j*5)%12}px;height:${6+(j*5)%12}px;animation-delay:${j*.33}s"></i>`).join("")}</div><div class="q">${words(q)}</div>`;
-  if(k==2)return ANGLER+`<div class="q ${mk}" style="--cx:28%;--cy:18%">${esc(q)}</div>`;
-  if(k==3)return SUB+`<i class="ring"></i><i class="ring" style="animation-delay:.8s"></i><i class="ring" style="animation-delay:1.6s"></i><div class="q ${mk}" style="--cx:24%;--cy:84%">${esc(q)}</div>`;
-  return JELLY+`<div class="q">${chars(q)}</div>`;
+function scene(k, q, eb){
+  const art = [OCT, DIVER, ANGLER, SUB, JELLY][k % 5];
+  return `${art}
+    <div class="q-slam-card">
+      <div class="q-slam-eb">${esc(eb)}</div>
+      <div class="q-slam-text">${esc(q)}</div>
+      <div class="q-slam-sub">▼ RARER ANSWERS SINK DEEPER ▼</div>
+    </div>`;
 }
 
 function tierRowsHTML(){
@@ -382,14 +383,19 @@ function intro(){
   atmos(0);
   scrollWorld(0);
   setGauge(0, 0);
-  $.innerHTML=`<div class="hero">
-    <span class="eyebrow">Dive #${DIVE_NUM} · ${PROMPTS.length} prompts · 25s each</span>
-    <h1 class="hero-title">Trace</h1>
-    <p class="hero-sub">Name the rarest answer you know. Fewer Wikipedia views and links mean a deeper dive.</p>
-    <button id="go" class="hero-cta">Begin diving</button>
-    <div class="hero-actions">
-      <button id="rules" class="hero-link" type="button">Scoring &amp; rules</button>
+  const diveTag = String(DIVE_NUM).padStart(2, "0");
+  $.innerHTML=`<div class="arc-hero">
+    <div class="arc-top-badges">
+      <span class="arc-badge">[ DIVE #${diveTag} ]</span>
+      <span class="arc-badge">[ ${PROMPTS.length}×25S ]</span>
     </div>
+    <h1 class="arc-title">TRACE</h1>
+    <p class="arc-sub">RARER WIKI ENTRIES SINK DEEPER</p>
+    <div class="arc-actions">
+      <button id="go" class="arc-btn">BEGIN DIVE</button>
+      <button id="rules" class="arc-link" type="button">[ SCORING &amp; RULES ]</button>
+    </div>
+    <div class="arc-press">PRESS START TO DESCEND</div>
   </div>`;
   document.getElementById("rules").onclick = openRules;
   document.getElementById("go").onclick=()=>{
@@ -422,7 +428,8 @@ function ask(){
   hudUpdate();
   setGauge(curDepth/MAXD, curDepth);
 
-  $.innerHTML=`<div class="scene s${k}">${scene(k,p.q).replace('<div class="q','<div data-eb="'+ZN[zoneFor(curDepth)]+' · '+curDepth.toLocaleString()+' m" class="q')}</div>
+  const ebText = `${ZN[zoneFor(curDepth)]} · ${curDepth.toLocaleString()} m`;
+  $.innerHTML=`<div class="scene s${k}">${scene(k, p.q, ebText)}</div>
   <div class="dock">
     <div class="dock-alert-slot" id="dock-alert" aria-live="polite"></div>
     <div class="row2">
