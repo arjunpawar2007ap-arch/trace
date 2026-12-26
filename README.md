@@ -76,6 +76,6 @@ This is currently an **early prototype**. Expect rough edges, evolving scoring c
 
 ## Running Locally
 
-No build step or dependencies required—just static HTML, CSS, JavaScript, and image assets (`index.html`, `styles.css`, `app.js`, and `assets/`).
+No build step or dependencies required-just static HTML, CSS, JavaScript, and image assets (`index.html`, `styles.css`, `app.js`, and `assets/`).
 
 Clone the repository and open `index.html` in a browser (or serve it locally with `python3 -m http.server 8000`).
