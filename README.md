@@ -82,3 +82,13 @@ However, the **game engine logic, rarity math, scoring calibration, validation r
 ## Early Version Notice
 
 This is currently an **early prototype**. Expect rough edges, evolving scoring calibration, and further development across prompts, validation accuracy, UI/UX, and visual polish as I continue building it out.
+
+---
+
+## Credits & Tools Used
+
+- **Game logic, rarity math, calibration & debugging:** Arjun Pawar
+- **Code & architecture:** Claude Sonnet 5.6
+- **Design & concepting:** Gemini Helium
+- **Ocean world background & art:** Perchance AI
+- **Live data:** Wikimedia REST API (pageviews) & MediaWiki API (backlinks)
