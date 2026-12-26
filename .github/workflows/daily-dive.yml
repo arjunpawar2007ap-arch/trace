@@ -1,0 +1,49 @@
+name: Publish Daily Dive
+
+on:
+  schedule:
+    # Runs daily at 00:00 IST (18:30 UTC)
+    - cron: '30 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate today.json from secret
+        env:
+          DAILY_DIVES_JSON: ${{ secrets.DAILY_DIVES_JSON }}
+          LAUNCH_DATE: "2026-12-26"
+        run: |
+          python3 - <<'PY'
+          import json, os, datetime
+
+          dives = json.loads(os.environ["DAILY_DIVES_JSON"])
+          launch = datetime.date.fromisoformat(os.environ["LAUNCH_DATE"])
+          ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+          today = datetime.datetime.now(ist).date()
+
+          idx = max(0, (today - launch).days)
+          payload = {
+              "num": idx + 1,
+              "date": today.isoformat(),
+              "prompts": dives[idx % len(dives)]
+          }
+
+          with open("today.json", "w", encoding="utf-8") as f:
+              json.dump(payload, f, indent=2)
+          print(f"Published Dive #{payload['num']} ({payload['date']})")
+          PY
+
+      - name: Commit today.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add today.json
+          git diff --staged --quiet || git commit -m "chore: publish daily dive"
+          git push

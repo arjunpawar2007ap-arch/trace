@@ -4,46 +4,39 @@ const ENTRY_DEPTH = 40;
 const ENTRY_SCROLL = 0.165;
 const MAXD = 11000;
 
-const PROMPTS = [
-  {
-    q: "Name a makeup or haircare brand",
-    hint: "cosmetics brand",
-    re: /\b(cosmetic|makeup|skincare|haircare|beauty)\b.*\b(brand|company|retailer|line)\b|\b(cosmetics|beauty)\s+company\b/i
-  },
-  {
-    q: "Name something that has an electric version and a non-electric version",
-    hint: "",
-    re: /./
-  },
-  {
-    q: "Name an artist or music group from outside the US",
-    hint: "band",
-    re: /\b(band|music\s+group|musical\s+group|duo|trio|singer|musician|rapper|songwriter|artist)\b/i
-  },
-  {
-    q: "Name a wild animal that lives in cities",
-    hint: "animal",
-    re: /\b(species\s+of|bird|mammal|rodent|reptile|insect|animal|parakeet|parrot|macaque|raccoon|pigeon|fox)\b/i
-  },
-  {
-    q: "Name something that's legal in some countries and illegal in others",
-    hint: "",
-    re: /./
-  },
-  {
-    q: "Name a video game franchise with at least three games",
-    hint: "video game franchise",
-    re: /\b(video\s+game|media)\s+(franchise|series)\b/i
-  },
-  {
-    q: "Name a food that's smaller than a grape (one whole piece)",
-    hint: "food",
-    re: /\b(food|fruit|berry|seed|grain|nut|bean|legume|plant|watermeal|wolfia|wolffia|edible)\b/i
-  }
+let DIVE_NUM = 1;
+let PROMPTS = [
+  // Fallback in case today.json isn't generated yet or you open via file://
+  { q: "Name a river", hint: "river", re: /\b(river|stream|tributary)\b/i },
+  { q: "Name a programming language", hint: "programming language", re: /\b(programming|scripting)\s+language\b/i },
+  { q: "Name a board game", hint: "board game", re: /\b(board|card|tabletop|strategy)\s+game\b/i },
+  { q: "Name a mountain or volcano", hint: "mountain", re: /\b(mountain|peak|volcano|summit|massif)\b/i },
+  { q: "Name a fruit", hint: "fruit", re: /\b(fruit|berry|citrus|tropical\s+fruit|edible\s+fruit)\b/i },
+  { q: "Name a planet or moon in the Solar System", hint: "astronomical", re: /\b(planet|moon|natural\s+satellite|dwarf\s+planet)\b/i },
+  { q: "Name a musical instrument", hint: "musical instrument", re: /\b(musical\s+instrument|instrument)\b/i }
 ];
 
-const MAX_SCORE = PROMPTS.length * 100;
-const METERS_PER_PT = (MAXD - ENTRY_DEPTH) / MAX_SCORE;
+let MAX_SCORE = PROMPTS.length * 100;
+let METERS_PER_PT = (MAXD - ENTRY_DEPTH) / MAX_SCORE;
+
+async function loadDailyDive() {
+  try {
+    const r = await fetch("today.json?t=" + Date.now());
+    if (!r.ok) return;
+    const data = await r.json();
+    if (!Array.isArray(data.prompts) || !data.prompts.length) return;
+    DIVE_NUM = data.num || 1;
+    PROMPTS = data.prompts.map(p => ({
+      q: p.q,
+      hint: p.hint || "",
+      re: new RegExp(p.re || ".", "i")
+    }));
+    MAX_SCORE = PROMPTS.length * 100;
+    METERS_PER_PT = (MAXD - ENTRY_DEPTH) / MAX_SCORE;
+  } catch (e) {
+    // Keep fallback PROMPTS if offline or running via file://
+  }
+}
 
 const TIERS = [
   {minPts:0,  name:"Surface",   desc:"Very famous"},
@@ -115,7 +108,7 @@ async function getSuggestion(pi, raw){
       prop: "description"
     });
     const pages = Object.values(j.query?.pages || {}).sort((x, y) => x.index - y.index);
-    const valid = pages.find(pg => p.re.test(pg.description || ""));
+    const valid = pages.find(pg => !/^list of /i.test(pg.title) && p.re.test(pg.description || ""));
     if(!valid){
       suggestCache.set(key, null);
       return null;
@@ -167,6 +160,7 @@ async function score(pi, raw){
     const pages = Object.values(j.query?.pages||{}).sort((x,y)=>x.index-y.index);
     const na = norm(a);
     const hit = pages.find(pg => {
+      if(/^list of /i.test(pg.title)) return false;
       const t = norm(pg.title.replace(/\s*\(.*\)/,""));
       return p.re.test(pg.description||"") && t.length>1 && (t.includes(na) || na.includes(t) || lev(t,na)<=1);
     });
@@ -389,7 +383,7 @@ function intro(){
   scrollWorld(0);
   setGauge(0, 0);
   $.innerHTML=`<div class="hero">
-    <span class="eyebrow">${PROMPTS.length} prompts · 25s each</span>
+    <span class="eyebrow">Dive #${DIVE_NUM} · ${PROMPTS.length} prompts · 25s each</span>
     <h1 class="hero-title">Trace</h1>
     <p class="hero-sub">Name the rarest answer you know. Fewer Wikipedia views and links mean a deeper dive.</p>
     <button id="go" class="hero-cta">Begin diving</button>
@@ -640,7 +634,7 @@ function end(){
 
   $.innerHTML=`<div class="end-wrap">
     <section class="end-hero">
-      <div class="end-kicker">${ZN[zr]}</div>
+      <div class="end-kicker">Dive #${DIVE_NUM} · ${ZN[zr]}</div>
       <h1 class="end-title">${isPerfect ? "Treasure found" : "Dive complete"}</h1>
       ${isPerfect ? `<div class="treasure-badge">${tot}/${maxScore} · Bottom reached</div>` : ""}
       <div class="end-depth"><span class="big" id="dn">0</span><span class="unit">m</span></div>
@@ -658,4 +652,5 @@ function end(){
   document.getElementById("again").onclick=start;
   countUp(document.getElementById("dn"), dm, 1200);
 }
-start();
+
+loadDailyDive().then(() => start());
