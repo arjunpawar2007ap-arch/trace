@@ -3,7 +3,7 @@
 > **Play live:** **[https://arjunpawar2007ap-arch.github.io/trace/](https://arjunpawar2007ap-arch.github.io/trace/)**
 > **Status:** Early version — playable, with a new daily dive dropping automatically every day at **12:00 AM IST**.
 
-https://github.com/arjunpawar2007ap-arch/trace/raw/main/assets/demo.mp4
+https://github.com/user-attachments/assets/affced7c-71fc-4e7e-b3cf-3730dc8f094a
 
 **Trace** is a browser-based 'Krillion' style trivia game where the rarer your answer, the deeper you sink.
 
