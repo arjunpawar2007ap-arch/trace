@@ -3,9 +3,9 @@
 > **Play live:** **[https://arjunpawar2007ap-arch.github.io/trace/](https://arjunpawar2007ap-arch.github.io/trace/)**
 > **Status:** Early version — playable, with a new daily dive dropping automatically every day at **12:00 AM IST**.
 
-**Trace** is a browser-based 'Krillion' style trivia game where the rarer your answer, the deeper you sink.
+<video src="[https://github.com/arjunpawar2007ap-arch/trace/raw/main/assets/demo.mp4](https://github.com/arjunpawar2007ap-arch/trace/raw/main/assets/demo.mp4)" controls></video>
 
-![Landing](assets/1.png)
+**Trace** is a browser-based 'Krillion' style trivia game where the rarer your answer, the deeper you sink.
 
 You get **7 prompts** and **25 seconds** each. Instead of just rewarding "correct" answers, Trace scores how obscure your answer is using live Wikipedia data—pulling you down from the sunlit surface all the way toward the Hadal trench.
 
@@ -15,17 +15,11 @@ You get **7 prompts** and **25 seconds** each. Instead of just rewarding "correc
 
 1. You're given a prompt (e.g., *Name a river*, *Name a programming language*, *Name a board game*).
 
-![question frame](assets/2.png)
-
 2. Type a single answer before the 25-second timer runs out.
    - **Live Autocorrect:** As you type, Trace suggests matching Wikipedia entries right above the input box. Press `Tab` (or click the pill) to fill it in.
    - **Inline Miss Warnings:** If an answer doesn't land anything, the game doesn't kick you to the next prompt—it flashes a warning so you can adjust and try again before time runs out.
 
-![suggestions & flash warnings](assets/3.png)
-
 3. Each valid answer drops you deeper based on its rarity tier:
-
-![ans check](assets/4.png)
 
 | Tier | Points | Description |
 | :--- | :--- | :--- |
@@ -67,8 +61,6 @@ $$
 
 List articles (`List of ...`) are filtered out during both autocorrect and scoring so guesses land on the main topic page.
 
-![final result](assets/5.png)
-
 ---
 
 ## How It Was Built
@@ -90,5 +82,5 @@ This is currently an **early prototype**. Expect rough edges, evolving scoring c
 - **Game logic, rarity math, calibration & debugging:** Arjun Pawar
 - **Code & architecture:** Claude Sonnet 5.6
 - **Design & concepting:** Gemini Helium
-- **Ocean world background & art:** Perchance AI
+- **Ocean world background, art & video:** Perchance AI & Remotion
 - **Live data:** Wikimedia REST API (pageviews) & MediaWiki API (backlinks)
