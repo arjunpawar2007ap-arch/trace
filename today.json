@@ -1,41 +1,41 @@
 {
-  "num": 2,
-  "date": "2026-12-27",
+  "num": 3,
+  "date": "2026-12-28",
   "prompts": [
     {
-      "q": "Name a river",
-      "hint": "river",
-      "re": "\\b(river|stream|tributary)\\b(?!.*\\b(company|town|city|novel|film|song|album|road|park)\\b)"
+      "q": "Name a chemical element",
+      "hint": "chemical element",
+      "re": "\\bchemical\\s+element\\b"
     },
     {
-      "q": "Name a programming language",
-      "hint": "programming language",
-      "re": "\\b(programming|scripting)\\s+language\\b"
+      "q": "Name a capital city",
+      "hint": "capital city",
+      "re": "\\bcapital\\b.*\\b(city|country|nation|of)\\b"
     },
     {
-      "q": "Name a board game",
-      "hint": "board game",
-      "re": "\\b(board|card|tabletop|strategy)\\s+game\\b"
+      "q": "Name a breed of dog",
+      "hint": "dog breed",
+      "re": "\\bdog\\s+breed\\b|\\bbreed\\s+of\\s+dog\\b"
     },
     {
-      "q": "Name a mountain or volcano",
-      "hint": "mountain",
-      "re": "\\b(mountain|peak|volcano|summit|massif)\\b(?!\\s*(road|roads|pass|range|region|county|town|bike|climbing))"
+      "q": "Name an Olympic sport",
+      "hint": "sport",
+      "re": "\\b(sport|discipline|martial\\s+art|athletic)\\b"
     },
     {
-      "q": "Name a fruit",
-      "hint": "fruit",
-      "re": "\\b(fruit|berry|citrus|tropical\\s+fruit|edible\\s+fruit)\\b(?!.*\\b(company|brand|juice|salad|cake|corporation|inc\\.?|fly|tree\\s+disease)\\b)"
+      "q": "Name something you find in a kitchen drawer",
+      "hint": "",
+      "re": "."
     },
     {
-      "q": "Name a planet or moon in the Solar System",
-      "hint": "astronomical",
-      "re": "\\b(planet|moon|natural\\s+satellite|dwarf\\s+planet)\\b"
+      "q": "Name a dinosaur",
+      "hint": "dinosaur",
+      "re": "\\b(dinosaur|theropod|sauropod|ceratopsian|hadrosaur|extinct\\s+genus)\\b"
     },
     {
-      "q": "Name a musical instrument",
-      "hint": "musical instrument",
-      "re": "\\b(musical\\s+instrument|instrument)\\b"
+      "q": "Name a spice or herb used in cooking",
+      "hint": "spice",
+      "re": "\\b(spice|herb|seasoning|condiment|plant|seed)\\b"
     }
   ]
 }
