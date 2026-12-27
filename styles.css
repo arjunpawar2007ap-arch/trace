@@ -28,6 +28,7 @@ body{
   background:#02070d;
   -webkit-font-smoothing:antialiased;
 }
+.hidden{display:none!important}
 
 /* Single Continuous Scrolling Ocean World */
 .world{
@@ -102,7 +103,7 @@ main{
   z-index:3;
   max-width:600px;
   margin:0 auto;
-  padding:32px 18px 64px;
+  padding:32px 18px 80px;
   transition:opacity .4s ease;
 }
 body.intro main{
@@ -244,7 +245,7 @@ a:hover{color:#fff3d1;border-bottom-color:#fff3d1}
   box-shadow:none;
 }
 
-/* Rules / Scoring Modal */
+/* Rules / Scoring & System Info Modals */
 .modal-bg{
   position:fixed;
   inset:0;
@@ -300,6 +301,40 @@ a:hover{color:#fff3d1;border-bottom-color:#fff3d1}
   transform:none;
   filter:none;
   box-shadow:none;
+}
+
+/* System Info Modal Content */
+.sys-body{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  font-family:var(--mono);
+  font-size:.8rem;
+  line-height:1.5;
+}
+.sys-key{
+  color:var(--cyan);
+  font-weight:700;
+  letter-spacing:.08em;
+  margin-bottom:2px;
+}
+.sys-val{
+  color:var(--ink-soft);
+}
+.sys-link{
+  display:block;
+  text-align:center;
+  padding:10px 14px;
+  margin-top:4px;
+  border-radius:8px;
+  border:1.5px solid var(--edge);
+  color:var(--cyan);
+  font-weight:700;
+}
+.sys-link:hover{
+  border-color:var(--cyan);
+  background:rgba(92,238,255,.08);
+  color:#fff;
 }
 
 /* Standard Buttons */
@@ -572,13 +607,24 @@ button:focus-visible,input:focus-visible{
 .end-actions{
   display:flex;
   justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
   padding-top:4px;
 }
-#again{
-  font:800 .9rem var(--mono);
-  letter-spacing:.16em;
+#again, #copy-result{
+  font:800 .86rem var(--mono);
+  letter-spacing:.14em;
   text-transform:uppercase;
-  padding:15px 34px;
+  padding:14px 28px;
+}
+#copy-result{
+  background:rgba(7,19,33,.92);
+  color:var(--cyan);
+  border:1.5px solid var(--cyan);
+  box-shadow:0 4px 0 #04101c;
+}
+#copy-result:hover{
+  background:rgba(92,238,255,.12);
 }
 
 .fi{display:inline-flex;align-items:center;justify-content:center;width:36px;height:20px;vertical-align:middle}
@@ -936,6 +982,10 @@ body:is([data-z="3"],[data-z="4"]) .sa{opacity:.45}
 .ring2 .rfc{fill:none;stroke:#5ceeff;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
 .ring2 b{position:absolute;inset:0;display:grid;place-items:center;font:700 1rem var(--mono);color:#eaf6ff}
 .low .ring2 .rfc{stroke:#ff8e72}.low .ring2 b{color:#ffb09a}
+.low .ans{
+  border-color:#ff8e72!important;
+  box-shadow:0 4px 0 #04101c, 0 0 16px rgba(255,142,114,.38)!important;
+}
 .dock .ans{flex:1;min-width:0;height:58px;padding:0 18px;font:600 1.08rem var(--sans);color:#f2fbff;background:var(--navy);border:2.5px solid #5ceeff;border-radius:10px;box-shadow:0 4px 0 #04101c;outline:none;transition:border-color .15s,box-shadow .15s}
 .dock .ans::placeholder{color:#6f90b0;font-weight:400}
 .dock .ans:focus{box-shadow:0 4px 0 #04101c,0 0 0 4px rgba(92,238,255,.22)}
@@ -1000,6 +1050,62 @@ body.playing #hud{opacity:1}
 #hp{left:50%;transform:translateX(-50%);text-align:center}
 .segs{display:flex;gap:4px;justify-content:center;margin-bottom:6px}.segs i{width:13px;height:8px;background:var(--edge);border-radius:2px}.segs i.done{background:#ffd166}.segs i.cur{background:#fff}
 #hud #hq{right:16px;font:700 .68rem var(--mono);letter-spacing:.2em;text-transform:uppercase;background:rgba(7,19,33,.92);color:#eaf6ff;cursor:pointer;padding:11px 14px;box-shadow:0 4px 0 #04101c}
+
+/* Floating [?] Info Button (hidden during gameplay to avoid overlapping Quit) */
+.hud-info-btn{
+  position:fixed;
+  top:16px;
+  right:16px;
+  z-index:9;
+  padding:8px 11px;
+  border-radius:8px;
+  font:700 .72rem/1 var(--mono);
+  letter-spacing:.08em;
+  color:var(--cyan);
+  background:rgba(7,19,33,.88);
+  border:1.5px solid var(--edge);
+  box-shadow:0 4px 0 #04101c;
+}
+.hud-info-btn:hover{
+  border-color:var(--cyan);
+  color:#fff;
+  background:rgba(12,34,56,.95);
+  filter:none;
+}
+body.playing .hud-info-btn,
+body.diving .hud-info-btn{
+  opacity:0;
+  pointer-events:none;
+}
+
+/* Minimalist Footer (hidden during active diving/prompt dock) */
+.trace-footer{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:10px;
+  z-index:6;
+  text-align:center;
+  font:600 .66rem/1.3 var(--mono);
+  letter-spacing:.06em;
+  color:rgba(205,228,236,.52);
+  padding:0 12px;
+  transition:opacity .35s ease;
+}
+.trace-footer a{
+  color:rgba(205,228,236,.78);
+  border-bottom-color:rgba(205,228,236,.28);
+  font-weight:600;
+}
+.trace-footer a:hover{
+  color:var(--cyan);
+  border-bottom-color:var(--cyan);
+}
+body.playing .trace-footer,
+body.diving .trace-footer{
+  opacity:0;
+  pointer-events:none;
+}
 
 @media (max-width:700px){
   .gk{display:none}

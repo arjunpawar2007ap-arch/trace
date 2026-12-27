@@ -21,7 +21,44 @@
   <img class="swim sa" src="assets/angler.png" alt="" aria-hidden="true">
   <img class="swim so" src="assets/octopus.png" alt="" aria-hidden="true">
 
+  <!-- Floating [?] System Info Button -->
+  <button id="info-btn" class="hud-info-btn" type="button" aria-label="About Trace" title="System Info">[?]</button>
+
   <main id="app"></main>
+
+  <!-- Minimalist Footer -->
+  <footer class="trace-footer">
+    TRACE v1.0 · © 2026 Arjun Pawar ·
+    <a href="https://github.com/arjunpawar2007ap-arch/trace" target="_blank" rel="noopener">MIT License</a> ·
+    Zero cookies, 100% client-side
+  </footer>
+
+  <!-- [ TRACE // SYSTEM INFO ] Modal -->
+  <div id="info-modal" class="modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+    <div class="modal sys-modal">
+      <div class="modal-head">
+        <h2 id="info-modal-title">[ TRACE // SYSTEM INFO ]</h2>
+        <button id="info-close" class="modal-close" type="button">Close</button>
+      </div>
+      <div class="sys-body">
+        <div class="sys-row">
+          <div class="sys-key">&gt; DATA SOURCE</div>
+          <div class="sys-val">Live Wikimedia REST API (pageviews) &amp; MediaWiki API (backlinks)</div>
+        </div>
+        <div class="sys-row">
+          <div class="sys-key">&gt; PRIVACY</div>
+          <div class="sys-val">No accounts. No ads. No trackers. Zero cookies, 100% client-side.</div>
+        </div>
+        <div class="sys-row">
+          <div class="sys-key">&gt; LICENSE</div>
+          <div class="sys-val">MIT License · © 2026 Arjun Pawar</div>
+        </div>
+        <a class="sys-link" href="https://github.com/arjunpawar2007ap-arch/trace" target="_blank" rel="noopener">
+          [ View Source on GitHub ]
+        </a>
+      </div>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>

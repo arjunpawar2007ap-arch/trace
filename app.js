@@ -47,6 +47,7 @@ const TIERS = [
   {minPts:94, name:"Unindexed", desc:"Obscure"}
 ];
 const TIER_COLORS=["#9fc4cc","#6fb3c4","#5aa0d6","#8a93e0","#c58be0","#ffd166"];
+const TIER_EMOJIS=["⬜","🟦","🟩","🟪","🟫","🟨"];
 const tierIndexForPts = pts => {
   let idx = 0;
   for(let i = 0; i < TIERS.length; i++) if(pts >= TIERS[i].minPts) idx = i;
@@ -320,6 +321,21 @@ function hudUpdate(){
 }
 document.getElementById("hq").onclick=()=>{clearInterval(timer);clearTimeout(suggestTimer);document.body.classList.remove("diving","playing");start()};
 let canMask=false;try{CSS.registerProperty({name:"--r",syntax:"<percentage>",inherits:false,initialValue:"0%"});canMask=true}catch(e){}
+
+/* --- SYSTEM INFO [?] MODAL --- */
+const infoBtn = document.getElementById("info-btn");
+const infoModal = document.getElementById("info-modal");
+const infoClose = document.getElementById("info-close");
+if(infoBtn && infoModal && infoClose){
+  infoBtn.addEventListener("click", () => infoModal.classList.remove("hidden"));
+  infoClose.addEventListener("click", () => infoModal.classList.add("hidden"));
+  infoModal.addEventListener("click", e => {
+    if(e.target === infoModal) infoModal.classList.add("hidden");
+  });
+  document.addEventListener("keydown", e => {
+    if(e.key === "Escape") infoModal.classList.add("hidden");
+  });
+}
 
 /* --- ILLUSTRATED CHARACTER ASSETS --- */
 const OCT    = `<img class="art oct" src="assets/octopus.png" alt="">`;
@@ -653,8 +669,29 @@ function end(){
       <div class="dive-bars" aria-label="Per-question rarity chart">${barsHTML}</div>
     </section>
     <div class="card">${rows}</div>
-    <div class="end-actions"><button id="again">Dive again</button></div>
+    <div class="end-actions">
+      <button id="copy-result" type="button">[ Copy Result ]</button>
+      <button id="again">Dive again</button>
+    </div>
   </div>`;
+
+  const copyBtn = document.getElementById("copy-result");
+  copyBtn.onclick = async () => {
+    const grid = S.ans.map(entry => entry.pts > 0 ? TIER_EMOJIS[tierIndexForPts(entry.pts)] : "⬛").join("");
+    const text = [
+      `Trace // Dive #${DIVE_NUM}`,
+      `Depth: ${dm.toLocaleString()} m (${ZN[zr]}) · ${tot}/${maxScore} pts`,
+      grid,
+      `Play: https://arjunpawar2007ap-arch.github.io/trace/`
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      copyBtn.textContent = "[ Copied! ]";
+    } catch {
+      copyBtn.textContent = "[ Copy failed ]";
+    }
+    setTimeout(() => { copyBtn.textContent = "[ Copy Result ]"; }, 1800);
+  };
 
   document.getElementById("again").onclick=start;
   countUp(document.getElementById("dn"), dm, 1200);
