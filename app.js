@@ -438,6 +438,7 @@ function ask(){
   let t=25; const p=PROMPTS[S.i], k=S.i%5;
   currentSuggestion = null;
   clearTimeout(suggestTimer);
+  clearInterval(timer);
   const curDepth = Math.min(MAXD, ENTRY_DEPTH + Math.round(S.tot * METERS_PER_PT));
   document.body.classList.remove("intro");
   document.body.classList.add("playing");
@@ -492,6 +493,30 @@ function ask(){
     }, 220);
   });
 
+  const updateTimerUI = () => {
+    const tm = document.getElementById("tm");
+    const dock = document.querySelector(".dock");
+    const bf = document.getElementById("bf");
+    const safeT = Math.max(0, t);
+    if(tm) tm.textContent = safeT;
+    if(dock) dock.classList.toggle("low", safeT <= 5);
+    if(bf) bf.style.strokeDashoffset = 100 - (100 * safeT / 25);
+  };
+
+  const startTimer = () => {
+    clearInterval(timer);
+    updateTimerUI();
+    timer = setInterval(() => {
+      if(fin || busy) return;
+      t--;
+      updateTimerUI();
+      if(t <= 0){
+        clearInterval(timer);
+        tryDive(false, true);
+      }
+    }, 1000);
+  };
+
   const advance = (res, rawUsed) => {
     fin = true;
     clearInterval(timer);
@@ -516,6 +541,7 @@ function ask(){
     }
 
     busy = true;
+    clearInterval(timer);
     const okBtn = document.getElementById("ok");
     if(okBtn){ okBtn.disabled = true; okBtn.textContent = "…"; }
 
@@ -544,6 +570,7 @@ function ask(){
       }
       inp.focus();
       inp.select();
+      startTimer();
       return;
     }
 
@@ -562,13 +589,7 @@ function ask(){
     }
   };
 
-  timer = setInterval(()=>{
-    t--;
-    document.getElementById("tm").textContent = t;
-    document.querySelector(".dock").classList.toggle("low", t <= 5);
-    document.getElementById("bf").style.strokeDashoffset = 100 - 100 * t / 25;
-    if(t <= 0) tryDive(false, true);
-  }, 1000);
+  startTimer();
 }
 
 function finishTurn(res, raw){
