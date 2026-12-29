@@ -1,41 +1,41 @@
 {
-  "num": 3,
-  "date": "2026-12-28",
+  "num": 4,
+  "date": "2026-12-29",
   "prompts": [
     {
-      "q": "Name a chemical element",
-      "hint": "chemical element",
-      "re": "\\bchemical\\s+element\\b"
+      "q": "Name a sea or ocean",
+      "hint": "sea",
+      "re": "\\b(sea|ocean|bay|gulf|strait|body\\s+of\\s+water)\\b"
     },
     {
-      "q": "Name a capital city",
-      "hint": "capital city",
-      "re": "\\bcapital\\b.*\\b(city|country|nation|of)\\b"
+      "q": "Name a car manufacturer",
+      "hint": "automaker",
+      "re": "\\b(automobile|automotive|car|vehicle|motor)\\b.*\\b(manufacturer|company|brand|marque)\\b"
     },
     {
-      "q": "Name a breed of dog",
-      "hint": "dog breed",
-      "re": "\\bdog\\s+breed\\b|\\bbreed\\s+of\\s+dog\\b"
+      "q": "Name a pasta shape",
+      "hint": "pasta",
+      "re": "\\bpasta\\b"
     },
     {
-      "q": "Name an Olympic sport",
-      "hint": "sport",
-      "re": "\\b(sport|discipline|martial\\s+art|athletic)\\b"
+      "q": "Name a Greek or Roman god",
+      "hint": "mythology",
+      "re": "\\b(god|goddess|deity|titan)\\b"
     },
     {
-      "q": "Name something you find in a kitchen drawer",
+      "q": "Name something that gets worse if you leave it in the sun",
       "hint": "",
       "re": "."
     },
     {
-      "q": "Name a dinosaur",
-      "hint": "dinosaur",
-      "re": "\\b(dinosaur|theropod|sauropod|ceratopsian|hadrosaur|extinct\\s+genus)\\b"
+      "q": "Name a bird that cannot fly",
+      "hint": "flightless bird",
+      "re": "\\b(bird|flightless|penguin|ostrich|emu|kiwi|cassowary|rhea|species\\s+of\\s+bird)\\b"
     },
     {
-      "q": "Name a spice or herb used in cooking",
-      "hint": "spice",
-      "re": "\\b(spice|herb|seasoning|condiment|plant|seed)\\b"
+      "q": "Name a cryptocurrency",
+      "hint": "cryptocurrency",
+      "re": "\\b(cryptocurrency|blockchain|digital\\s+currency|token)\\b"
     }
   ]
 }
