@@ -1,41 +1,41 @@
 {
-  "num": 4,
-  "date": "2026-12-29",
+  "num": 5,
+  "date": "2026-12-30",
   "prompts": [
     {
-      "q": "Name a sea or ocean",
-      "hint": "sea",
-      "re": "\\b(sea|ocean|bay|gulf|strait|body\\s+of\\s+water)\\b"
+      "q": "Name a desert",
+      "hint": "desert",
+      "re": "\\bdesert\\b"
     },
     {
-      "q": "Name a car manufacturer",
-      "hint": "automaker",
-      "re": "\\b(automobile|automotive|car|vehicle|motor)\\b.*\\b(manufacturer|company|brand|marque)\\b"
+      "q": "Name a chess opening",
+      "hint": "chess opening",
+      "re": "\\bchess\\s+opening\\b"
     },
     {
-      "q": "Name a pasta shape",
-      "hint": "pasta",
-      "re": "\\bpasta\\b"
+      "q": "Name a type of cheese",
+      "hint": "cheese",
+      "re": "\\bcheese\\b"
     },
     {
-      "q": "Name a Greek or Roman god",
-      "hint": "mythology",
-      "re": "\\b(god|goddess|deity|titan)\\b"
+      "q": "Name a bone in the human body",
+      "hint": "bone",
+      "re": "\\bbone\\b"
     },
     {
-      "q": "Name something that gets worse if you leave it in the sun",
+      "q": "Name something people collect as a hobby",
       "hint": "",
       "re": "."
     },
     {
-      "q": "Name a bird that cannot fly",
-      "hint": "flightless bird",
-      "re": "\\b(bird|flightless|penguin|ostrich|emu|kiwi|cassowary|rhea|species\\s+of\\s+bird)\\b"
+      "q": "Name an island nation",
+      "hint": "island country",
+      "re": "\\b(island\\s+country|country|sovereign\\s+state|nation)\\b"
     },
     {
-      "q": "Name a cryptocurrency",
-      "hint": "cryptocurrency",
-      "re": "\\b(cryptocurrency|blockchain|digital\\s+currency|token)\\b"
+      "q": "Name a sorting algorithm",
+      "hint": "sorting algorithm",
+      "re": "\\b(sorting\\s+algorithm|algorithm)\\b"
     }
   ]
 }
