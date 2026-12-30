@@ -1,41 +1,41 @@
 {
-  "num": 5,
-  "date": "2026-12-30",
+  "num": 6,
+  "date": "2026-12-31",
   "prompts": [
     {
-      "q": "Name a desert",
-      "hint": "desert",
-      "re": "\\bdesert\\b"
+      "q": "Name a language spoken in Europe",
+      "hint": "language",
+      "re": "\\blanguage\\b"
     },
     {
-      "q": "Name a chess opening",
-      "hint": "chess opening",
-      "re": "\\bchess\\s+opening\\b"
+      "q": "Name a gemstone or mineral",
+      "hint": "mineral",
+      "re": "\\b(mineral|gemstone|gem|crystal|variety\\s+of)\\b"
     },
     {
-      "q": "Name a type of cheese",
-      "hint": "cheese",
-      "re": "\\bcheese\\b"
+      "q": "Name a classic arcade game",
+      "hint": "arcade game",
+      "re": "\\b(arcade|video)\\s+game\\b"
     },
     {
-      "q": "Name a bone in the human body",
-      "hint": "bone",
-      "re": "\\bbone\\b"
+      "q": "Name a constellation",
+      "hint": "constellation",
+      "re": "\\bconstellation\\b"
     },
     {
-      "q": "Name something people collect as a hobby",
+      "q": "Name something that is louder than a conversation",
       "hint": "",
       "re": "."
     },
     {
-      "q": "Name an island nation",
-      "hint": "island country",
-      "re": "\\b(island\\s+country|country|sovereign\\s+state|nation)\\b"
+      "q": "Name a type of tree",
+      "hint": "tree",
+      "re": "\\b(tree|genus\\s+of|species\\s+of|conifer|palm|shrub)\\b"
     },
     {
-      "q": "Name a sorting algorithm",
-      "hint": "sorting algorithm",
-      "re": "\\b(sorting\\s+algorithm|algorithm)\\b"
+      "q": "Name a famous bridge",
+      "hint": "bridge",
+      "re": "\\bbridge\\b"
     }
   ]
 }
