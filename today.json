@@ -1,41 +1,41 @@
 {
-  "num": 7,
-  "date": "2027-01-01",
+  "num": 8,
+  "date": "2027-01-02",
   "prompts": [
     {
-      "q": "Name a lake",
-      "hint": "lake",
-      "re": "\\blake\\b"
+      "q": "Name a volcano",
+      "hint": "volcano",
+      "re": "\\b(volcano|stratovolcano|caldera|shield\\s+volcano|volcanic)\\b"
     },
     {
-      "q": "Name a martial art",
-      "hint": "martial art",
-      "re": "\\bmartial\\s+art\\b"
+      "q": "Name a web browser",
+      "hint": "web browser",
+      "re": "\\b(web\\s+browser|browser)\\b"
     },
     {
-      "q": "Name a breed of cat",
-      "hint": "cat breed",
-      "re": "\\bcat\\s+breed\\b|\\bbreed\\s+of\\s+cat\\b"
+      "q": "Name a type of shark",
+      "hint": "shark",
+      "re": "\\bshark\\b"
     },
     {
-      "q": "Name a cloud type",
-      "hint": "cloud",
-      "re": "\\bcloud\\b"
+      "q": "Name a currency used today",
+      "hint": "currency",
+      "re": "\\bcurrency\\b"
     },
     {
-      "q": "Name something you'd bring on a camping trip",
+      "q": "Name something that is usually yellow",
       "hint": "",
       "re": "."
     },
     {
-      "q": "Name a vegetable that grows underground",
-      "hint": "root vegetable",
-      "re": "\\b(vegetable|root|tuber|bulb|plant|edible)\\b"
+      "q": "Name a music genre",
+      "hint": "music genre",
+      "re": "\\b(music\\s+genre|genre|musical\\s+style)\\b"
     },
     {
-      "q": "Name a Nobel Prize-winning physicist",
-      "hint": "physicist",
-      "re": "\\bphysicist\\b"
+      "q": "Name a mathematical theorem",
+      "hint": "theorem",
+      "re": "\\b(theorem|lemma|identity|law)\\b"
     }
   ]
 }
